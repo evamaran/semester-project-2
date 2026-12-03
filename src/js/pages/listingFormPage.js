@@ -1,3 +1,6 @@
 import { renderHeader } from "../ui/header.js";
+import { requireLogin } from "../utils/authGuard.js";
 
-renderHeader();
+if (requireLogin()) {
+  renderHeader();
+}
