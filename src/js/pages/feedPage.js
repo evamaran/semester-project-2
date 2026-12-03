@@ -1,1 +1,3 @@
-import "../../css/style.css";
+import { renderHeader } from "../ui/header.js";
+
+renderHeader();

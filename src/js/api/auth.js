@@ -1,4 +1,4 @@
-import { API_REGISTER, API_LOGIN } from "./constants.js";
+import { API_REGISTER, API_LOGIN, API_KEY_URL } from "./constants.js";
 import { apiRequest } from "./request.js";
 import { save, remove } from "../utils/storage.js";
 
@@ -37,6 +37,10 @@ export async function login(email, password) {
   save("token", accessToken);
   save("user", user);
 
+  // The token has to be saved first, because creating a key needs it
+  const apiKey = await createApiKey();
+  save("apiKey", apiKey);
+
   return user;
 }
 
@@ -46,4 +50,19 @@ export async function login(email, password) {
 export function logout() {
   remove("token");
   remove("user");
+  remove("apiKey");
+}
+
+/**
+ * Creates a Noroff API key for the logged-in user.
+ * @returns {Promise<string>} The new API key.
+ * @throws {Error} If the API request fails.
+ */
+export async function createApiKey() {
+  const response = await apiRequest(API_KEY_URL, {
+    method: "POST",
+    body: JSON.stringify({ name: "Re:Market key" }),
+  });
+
+  return response.data.key;
 }

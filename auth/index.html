@@ -4,11 +4,197 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/style.css" />
+
     <title>Re:Market | Log in</title>
   </head>
 
-  <body>
-    <h1 class="text-3xl text-red-500">Log in</h1>
+  <body class="bg-background text-text font-body">
+    <header class="relative bg-surface border-b border-divider"></header>
+    <main>
+      <!-- Tabbed interface for login and register -->
+      <section class="w-full max-w-md mx-auto p-5 sm:p-8">
+        <div
+          class="bg-surface border-1 border-solid border-border rounded-2xl p-6 sm:p-8"
+        >
+          <!-- Tabs -->
+          <div class="grid grid-cols-2 border-b border-divider mb-8">
+            <button
+              type="button"
+              id="loginTab"
+              class="tab-btn py-3 font-heading font-semibold text-primary border-b-2 border-primary"
+            >
+              Log in
+            </button>
+
+            <button
+              type="button"
+              id="registerTab"
+              class="tab-btn py-3 font-heading font-semibold text-text-muted border-b-2 border-transparent"
+            >
+              Register
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-5">
+            <div class="text-center mb-8">
+              <h1
+                class="font-heading text-2xl sm:text-3xl font-bold text-text mb-2"
+              >
+                Welcome back
+              </h1>
+              <p class="font-body text-sm text-text-muted">
+                Log in to start bidding.
+              </p>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label
+                for="loginEmail"
+                class="block font-body text-sm font-medium text-text mb-2"
+              >
+                Email address
+              </label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="name@example.com"
+                class="w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label
+                for="loginPassword"
+                class="block font-body text-sm font-medium text-text mb-2"
+              >
+                Password
+              </label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                class="w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+            </div>
+
+            <p
+              id="loginMessage"
+              role="alert"
+              class="hidden text-sm font-body"
+            ></p>
+
+            <button
+              type="submit"
+              class="w-full rounded-lg bg-primary px-4 py-3 font-heading font-semibold text-on-primary hover:opacity-90 transition"
+            >
+              Log in
+            </button>
+          </form>
+
+          <!-- Registration Form -->
+          <form id="registerForm" class="space-y-5 hidden" novalidate>
+            <div class="text-center mb-8">
+              <h1
+                class="font-heading text-2xl sm:text-3xl font-bold text-text mb-2"
+              >
+                Join Re:Market
+              </h1>
+              <p class="font-body text-sm text-text-muted">
+                Create an account to start bidding.
+              </p>
+            </div>
+
+            <!-- Username -->
+            <div>
+              <label
+                for="registerUsername"
+                class="block font-body text-sm font-medium text-text mb-2"
+              >
+                User name
+              </label>
+              <input
+                type="text"
+                id="registerUsername"
+                pattern="[A-Za-z0-9_]+"
+                placeholder="Choose a username"
+                class="w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+              <p class="mt-1.5 text-xs font-body text-text-muted">
+                Letters, numbers and underscores only.
+              </p>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label
+                for="registerEmail"
+                class="block font-body text-sm font-medium text-text mb-2"
+              >
+                Email address
+              </label>
+              <input
+                type="email"
+                id="registerEmail"
+                pattern=".+@stud\.noroff\.no"
+                placeholder="name@stud.noroff.no"
+                class="w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+              <p class="mt-1.5 text-xs font-body text-text-muted">
+                Must be a valid @stud.noroff.no address.
+              </p>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label
+                for="registerPassword"
+                class="block font-body text-sm font-medium text-text mb-2"
+              >
+                Password
+              </label>
+              <input
+                type="password"
+                id="registerPassword"
+                minlength="8"
+                placeholder="Create a password"
+                class="w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
+              <p class="mt-1.5 text-xs font-body text-text-muted">
+                At least 8 characters.
+              </p>
+            </div>
+
+            <p
+              id="registerMessage"
+              role="alert"
+              class="hidden text-sm font-body"
+            ></p>
+
+            <button
+              type="submit"
+              class="w-full rounded-lg bg-primary px-4 py-3 font-heading font-semibold text-on-primary hover:opacity-90 transition"
+            >
+              Register
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
     <script type="module" src="/src/js/pages/authPage.js"></script>
   </body>
 </html>
