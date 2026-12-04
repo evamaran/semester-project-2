@@ -18,6 +18,11 @@ function statusBadge(listing) {
   const badgeClasses =
     "absolute right-2 top-2 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold shadow-sm";
 
+  // Search results can include ended auctions
+  if (new Date(listing.endsAt) <= new Date()) {
+    return `<span class="${badgeClasses} text-text-muted">Ended</span>`;
+  }
+
   if (isEndingSoon(listing.endsAt)) {
     return `<span class="${badgeClasses} text-error">Ending soon</span>`;
   }
