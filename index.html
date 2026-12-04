@@ -17,6 +17,26 @@
   <body class="bg-background text-text font-body">
     <header class="relative bg-surface border-b border-divider"></header>
 
+    <main class="mx-auto max-w-5xl px-4 py-6">
+      <h1 class="font-heading text-[28px] font-bold md:text-4xl">
+        What's up for grabs
+      </h1>
+
+      <!-- Cards go here -->
+      <ul
+        id="listingsGrid"
+        class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      ></ul>
+
+      <button
+        type="button"
+        id="loadMoreButton"
+        class="mx-auto mt-8 block min-h-11 rounded-lg border border-primary px-6 py-2 font-semibold text-primary hover:bg-subtle disabled:opacity-60"
+      >
+        Load more
+      </button>
+    </main>
+
     <script type="module" src="/src/js/pages/feedPage.js"></script>
   </body>
 </html>
