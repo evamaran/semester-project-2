@@ -20,3 +20,23 @@ export async function getListings(page = 1) {
 
   return apiRequest(`${API_LISTINGS}?${params}`);
 }
+
+/**
+ * Searches for listings based on query.
+ * @param {string} query - The search query.
+ * @param {number} [page=1] - The page number to load.
+ * @returns {Promise<{data: Object[], meta: Object}>} The search results and info.
+ */
+export async function searchListings(query, page = 1) {
+  const params = new URLSearchParams({
+    q: query,
+    _bids: "true",
+    _seller: "true",
+    sort: "created",
+    sortOrder: "desc",
+    limit: "12",
+    page: String(page),
+  });
+
+  return apiRequest(`${API_LISTINGS}/search?${params}`);
+}
