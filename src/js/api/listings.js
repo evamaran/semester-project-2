@@ -59,3 +59,18 @@ export async function searchListings(query, page = 1) {
 
   return apiRequest(`${API_LISTINGS}/search?${params}`);
 }
+
+/**
+ * Gets one listing by its ID, with seller and bids included.
+ * @param {string} id - The listing ID from the URL.
+ * @returns {Promise<{data: Object, meta: Object}>} The listing.
+ * @throws {Error} If the API request fails.
+ */
+export async function getListing(id) {
+  const params = new URLSearchParams({
+    _bids: "true", // include bids for bid history and current bid
+    _seller: "true", // include seller name and avatar
+  });
+
+  return apiRequest(`${API_LISTINGS}/${id}?${params}`);
+}
