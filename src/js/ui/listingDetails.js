@@ -1,6 +1,9 @@
 import { timeLeft, timeAgo } from "../utils/time.js";
 import { escapeHtml } from "../utils/escapeHtml.js";
 import { diamondIcon } from "./icons.js";
+import { load } from "../utils/storage.js";
+
+const BASE = import.meta.env.BASE_URL;
 
 /**
  * Builds the tag chips. Returns nothing if there are no tags.
@@ -121,6 +124,55 @@ function bidHistoryHtml(bids = []) {
 }
 
 /**
+ * Builds the bid form, or a message if the user can't bid.
+ * @param {Object} listing - A listing from the API.
+ * @param {number|null} currentBid - The highest bid, or null if there are no bids.
+ * @returns {string} The form HTML or a message.
+ */
+function bidFormHtml(listing, currentBid) {
+  const user = load("user");
+  const messageClasses = "mt-4 text-sm text-text-muted";
+
+  // 1. Auction has ended
+  if (new Date(listing.endsAt) <= new Date()) {
+    return `<p class="${messageClasses}">This auction has ended.</p>`;
+  }
+
+  // 2. Not logged in
+  if (!user) {
+    return `<p class="${messageClasses}">
+      <a href="${BASE}auth/" class="font-semibold text-primary hover:underline">Log in</a> to place a bid.
+    </p>`;
+  }
+
+  // 3. Own listing
+  if (user.name === listing.seller?.name) {
+    return `<p class="${messageClasses}">This is your listing, so you can't bid on it.</p>`;
+  }
+
+  // The bid must be higher than the current bid
+  const minBid = (currentBid ?? 0) + 1;
+
+  return /* html */ `
+    <form id="bidForm" class="mt-4" novalidate>
+      <label for="bidAmount" class="block text-sm font-semibold">Your bid</label>
+      <div class="relative mt-1 max-w-48">
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">${diamondIcon()}</span>
+        <input id="bidAmount" name="amount" type="number" min="${minBid}" step="1" inputmode="numeric"
+          required aria-describedby="bidHint"
+          class="min-h-11 w-full rounded-lg border border-border bg-surface pl-9 pr-3" />
+      </div>
+      <p id="bidHint" class="mt-1 text-sm text-text-muted">Minimum bid: ${minBid} credits</p>
+      <p id="bidMessage" class="mt-2 hidden text-sm" role="alert"></p>
+      <button type="submit"
+        class="mt-4 min-h-11 rounded-lg bg-primary px-6 font-semibold text-on-primary hover:opacity-90">
+        Place bid
+      </button>
+    </form>
+  `;
+}
+
+/**
  * Builds the HTML for the single listing page.
  * @param {Object} listing - A listing from the API.
  * @returns {string} The listing HTML.
@@ -184,22 +236,7 @@ export function createListingDetails(listing) {
 							</div>
 						</dl>
 
-						<!-- Bid form (logged in users only) -->
-						<form id="bidForm" class="mt-4" novalidate>
-							<label for="bidAmount" class="block text-sm font-semibold">Your bid</label>
-							<div class="relative mt-1 max-w-48">
-								<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-									aria-hidden="true">${diamondIcon()}</span>
-								<input id="bidAmount" name="amount" type="number" min="1" step="1" inputmode="numeric"
-									aria-describedby="bidHint"
-									class="min-h-11 w-full rounded-lg border border-border bg-surface pl-9 pr-3" />
-							</div>
-							<p id="bidHint" class="mt-1 text-sm text-text-muted">Enter number of credits to bid</p>
-							<button type="submit"
-								class="mt-4 min-h-11 rounded-lg bg-primary px-6 font-semibold text-on-primary hover:opacity-90">
-								Place bid
-							</button>
-						</form>
+						${bidFormHtml(listing, currentBid)}
 					</section>
 					<section class="mt-8" aria-labelledby="bidHistoryHeading">
 						<h2 id="bidHistoryHeading" class="font-heading text-2xl font-bold">Bid history</h2>

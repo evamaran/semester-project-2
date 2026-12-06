@@ -2,6 +2,7 @@ import { renderHeader } from "../ui/header.js";
 import { getListing } from "../api/listings.js";
 import { createListingDetails } from "../ui/listingDetails.js";
 import { showMessage } from "../ui/messages.js";
+import { placeBid } from "../api/bids.js";
 
 renderHeader();
 
@@ -64,6 +65,48 @@ function setupGallery(media = [], title = "") {
 }
 
 /**
+ * Makes the bid form work: checks the amount, sends the bid and reloads the listing.
+ * @param {string} listingId - The listing ID.
+ * @param {number} minBid - The lowest allowed bid.
+ */
+function setupBidForm(listingId, minBid) {
+  const form = document.getElementById("bidForm");
+  if (!form) return; // no form = ended, logged out or own listing
+
+  const input = document.getElementById("bidAmount");
+  const message = document.getElementById("bidMessage");
+  const button = form.querySelector("button[type='submit']");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const amount = Number(input.value);
+
+    // Check the amount before sending
+    if (!Number.isInteger(amount) || amount < minBid) {
+      showMessage(
+        message,
+        `Your bid must be a whole number of at least ${minBid} credits.`,
+      );
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return;
+    }
+
+    input.removeAttribute("aria-invalid");
+    button.disabled = true; // stops double clicks while sending
+
+    try {
+      await placeBid(listingId, amount);
+      // Reload the page so the new bid, bid history and credits all update
+      window.location.reload();
+    } catch (error) {
+      showMessage(message, `Could not place bid. ${error.message}`);
+      button.disabled = false;
+    }
+  });
+}
+
+/**
  * Loads the listing from the URL id and shows it on the page.
  */
 async function init() {
@@ -84,6 +127,13 @@ async function init() {
     container.innerHTML = createListingDetails(listing);
     document.title = `${listing.title} | Re:Market`;
     setupGallery(listing.media, listing.title);
+
+    // The bid must be higher than current bid
+    const bids = listing.bids ?? [];
+    const currentBid = bids.length
+      ? Math.max(...bids.map((bid) => bid.amount))
+      : 0;
+    setupBidForm(listing.id, currentBid + 1);
   } catch (error) {
     // Wrong id, network problem or API error
     showMessage(message, `Could not load this listing. ${error.message}`);
