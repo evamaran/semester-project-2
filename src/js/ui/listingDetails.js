@@ -1,4 +1,4 @@
-import { timeLeft } from "../utils/time.js";
+import { timeLeft, timeAgo } from "../utils/time.js";
 import { escapeHtml } from "../utils/escapeHtml.js";
 import { diamondIcon } from "./icons.js";
 
@@ -86,6 +86,41 @@ function galleryHtml(media = [], title = "") {
 }
 
 /**
+ * Builds the bid history list, newest bid first.
+ * @param {Object[]} bids - The bids from the API.
+ * @returns {string} The bid history HTML.
+ */
+function bidHistoryHtml(bids = []) {
+  if (!bids.length) {
+    return `<p class="mt-3 text-sm text-text-muted">No bids yet. Be the first!</p>`;
+  }
+
+  // Copy the array and sort it, newest first
+  const sorted = [...bids].sort(
+    (a, b) => new Date(b.created) - new Date(a.created),
+  );
+
+  const rows = sorted
+    .map((bid) => {
+      const name = bid.bidder?.name ?? "Unknown";
+      const avatar = bid.bidder?.avatar?.url
+        ? `<img src="${escapeHtml(bid.bidder.avatar.url)}" alt="" class="size-8 shrink-0 rounded-full object-cover">`
+        : `<span class="size-8 shrink-0 rounded-full bg-subtle"></span>`;
+
+      return /* html */ `
+        <li class="flex items-center gap-3">
+          ${avatar}
+          <span class="flex-1 font-semibold">${escapeHtml(name)}</span>
+          <span class="flex items-center gap-1.5">${diamondIcon()} ${bid.amount}</span>
+          <time datetime="${bid.created}" class="w-24 text-right text-text-muted">${timeAgo(bid.created)}</time>
+        </li>`;
+    })
+    .join("");
+
+  return `<ol class="mt-3 max-w-sm space-y-3 text-sm">${rows}</ol>`;
+}
+
+/**
  * Builds the HTML for the single listing page.
  * @param {Object} listing - A listing from the API.
  * @returns {string} The listing HTML.
@@ -93,10 +128,20 @@ function galleryHtml(media = [], title = "") {
 export function createListingDetails(listing) {
   const bids = listing.bids ?? [];
 
-  // Highest bid, or "No bids yet"
-  const bidText = bids.length
-    ? `Current bid: ${Math.max(...bids.map((bid) => bid.amount))}`
-    : "No bids yet";
+  // Highest bid, or null if there are no bids
+  const currentBid = bids.length
+    ? Math.max(...bids.map((bid) => bid.amount))
+    : null;
+
+  // Text for the mobile line under the title
+  const bidText =
+    currentBid !== null
+      ? `<span class="sr-only">Current bid:</span> ${currentBid}`
+      : "No bids yet";
+
+  // "1 bid" or "3 bids"
+  const bidCount = listing._count?.bids ?? bids.length;
+  const bidCountText = `${bidCount} ${bidCount === 1 ? "bid" : "bids"}`;
 
   return /* html */ `
     <h1 class="font-heading text-3xl font-bold">${escapeHtml(listing.title)}</h1>
@@ -123,17 +168,19 @@ export function createListingDetails(listing) {
 						<h2 id="biddingHeading" class="font-heading text-2xl font-bold">Bidding</h2>
 
 						<dl class="mt-3 space-y-1 text-sm">
-							<div class="flex items-center gap-2">
-								<dt class="sr-only">Current bid</dt>
-								<dd class="flex items-center gap-1.5 font-semibold">◆ No bids yet</dd>
-							</div>
 							<div>
+								<dt class="sr-only">Current bid</dt>
+								<dd class="flex items-center gap-1.5 font-semibold">
+									${diamondIcon()} ${currentBid !== null ? currentBid : "No bids yet"}
+								</dd>
+							</div>
+  							<div>
 								<dt class="sr-only">Number of bids</dt>
-								<dd class="text-text-muted">0 bids</dd>
+								<dd class="text-text-muted">${bidCountText}</dd>
 							</div>
 							<div>
 								<dt class="sr-only">Time left</dt>
-								<dd class="text-text-muted">3 days left</dd>
+								<dd class="text-text-muted">${timeLeft(listing.endsAt)}</dd>
 							</div>
 						</dl>
 
@@ -142,7 +189,7 @@ export function createListingDetails(listing) {
 							<label for="bidAmount" class="block text-sm font-semibold">Your bid</label>
 							<div class="relative mt-1 max-w-48">
 								<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-									aria-hidden="true">◆</span>
+									aria-hidden="true">${diamondIcon()}</span>
 								<input id="bidAmount" name="amount" type="number" min="1" step="1" inputmode="numeric"
 									aria-describedby="bidHint"
 									class="min-h-11 w-full rounded-lg border border-border bg-surface pl-9 pr-3" />
@@ -156,24 +203,7 @@ export function createListingDetails(listing) {
 					</section>
 					<section class="mt-8" aria-labelledby="bidHistoryHeading">
 						<h2 id="bidHistoryHeading" class="font-heading text-2xl font-bold">Bid history</h2>
-
-						<ol class="mt-3 max-w-sm space-y-3 text-sm">
-							<li class="flex items-center gap-3">
-								<span class="size-8 shrink-0 rounded-full bg-subtle"></span>
-								<span class="flex-1 font-semibold">Chris99</span>
-								<span class="flex items-center gap-1.5">◆ 450</span>
-								<span class="w-24 text-right text-text-muted">2 hours ago</span>
-							</li>
-							<li class="flex items-center gap-3">
-								<span class="size-8 shrink-0 rounded-full bg-subtle"></span>
-								<span class="flex-1 font-semibold">GTAMaster</span>
-								<span class="flex items-center gap-1.5">◆ 400</span>
-								<span class="w-24 text-right text-text-muted">4 hours ago</span>
-							</li>
-						</ol>
-
-						<!-- Shown instead of the list when there are no bids -->
-						<p class="mt-3 text-sm text-text-muted">No bids yet. Be the first!</p>
+						${bidHistoryHtml(bids)}
 					</section>
 				</div>
 			</div>

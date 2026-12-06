@@ -36,3 +36,20 @@ export function isEndingSoon(endsAt) {
 export function isJustListed(created) {
   return new Date() - new Date(created) < ONE_DAY;
 }
+
+/**
+ * Turns a date into short "time ago" text.
+ * @param {string} date - A date from the API.
+ * @returns {string} For example "just now", "5 min ago", "2 hours ago" or "3 days ago".
+ */
+export function timeAgo(date) {
+  const minutes = Math.floor((new Date() - new Date(date)) / 60000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} ${hours === 1 ? "hour" : "hours"} ago`;
+
+  const days = Math.floor(hours / 24);
+  return `${days} ${days === 1 ? "day" : "days"} ago`;
+}
