@@ -1,6 +1,7 @@
 import { renderHeader } from "../ui/header.js";
 import { getListing } from "../api/listings.js";
 import { createListingDetails } from "../ui/listingDetails.js";
+import { showMessage } from "../ui/messages.js";
 
 renderHeader();
 
@@ -62,15 +63,31 @@ function setupGallery(media = [], title = "") {
     .addEventListener("click", () => showImage(current + 1));
 }
 
+/**
+ * Loads the listing from the URL id and shows it on the page.
+ */
 async function init() {
+  const container = document.getElementById("listingContainer");
+  const message = document.getElementById("listingMessage");
+
+  // No id in the URL
   if (!id) {
-    // show "Listing not found"
+    showMessage(
+      message,
+      "Listing not found. Go back to the listings and pick one.",
+    );
     return;
   }
-  const { data: listing } = await getListing(id);
-  const container = document.getElementById("listingContainer");
-  container.innerHTML = createListingDetails(listing);
-  setupGallery(listing.media, listing.title);
+
+  try {
+    const { data: listing } = await getListing(id);
+    container.innerHTML = createListingDetails(listing);
+    document.title = `${listing.title} | Re:Market`;
+    setupGallery(listing.media, listing.title);
+  } catch (error) {
+    // Wrong id, network problem or API error
+    showMessage(message, `Could not load this listing. ${error.message}`);
+  }
 }
 
 init();
