@@ -92,3 +92,18 @@ export async function createListing(listing) {
     body: JSON.stringify(listing),
   });
 }
+
+/**
+ * Updates a listing. Only the owner can do this.
+ * The end date can't be changed.
+ * @param {string} id - The listing ID.
+ * @param {Object} listing - The new values (title, description, tags, media).
+ * @returns {Promise<{data: Object, meta: Object}>} The updated listing.
+ * @throws {Error} If the API request fails.
+ */
+export async function updateListing(id, listing) {
+  return apiRequest(`${API_LISTINGS}/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(listing),
+  });
+}
