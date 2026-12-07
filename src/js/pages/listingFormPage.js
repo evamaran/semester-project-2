@@ -13,6 +13,73 @@ const form = document.getElementById("listingForm");
 const formMessage = document.getElementById("formMessage");
 const submitBtn = document.getElementById("submitBtn");
 
+const mainImageUrl = document.getElementById("mainImageUrl");
+const mainPreview = document.getElementById("mainPreview");
+const imageRows = document.getElementById("imageRows");
+const addImageBtn = document.getElementById("addImageBtn");
+
+/**
+ * Shows a preview of the image when a URL is pasted or typed.
+ * The preview is hidden while the field is empty or the link doesn't work.
+ * @param {HTMLInputElement} input - The URL field.
+ * @param {HTMLImageElement} img - The image that shows the preview.
+ */
+function setupPreview(input, img) {
+  // Only show the image once it has loaded, hide it if the link is broken
+  img.addEventListener("load", () => img.classList.remove("hidden"));
+  img.addEventListener("error", () => img.classList.add("hidden"));
+
+  input.addEventListener("input", () => {
+    const url = input.value.trim();
+    if (url) {
+      img.src = url;
+    } else {
+      img.removeAttribute("src");
+      img.classList.add("hidden");
+    }
+  });
+}
+
+/**
+ * Adds a new row with a thumbnail, a URL field and a remove button.
+ */
+function addImageRow() {
+  const row = document.createElement("div");
+  row.className = "flex items-center gap-3";
+  row.innerHTML = `
+    <div class="size-14 shrink-0 overflow-hidden rounded-lg bg-subtle">
+      <img src="" alt="" class="hidden size-full object-cover" />
+    </div>
+    <input
+      type="url"
+      placeholder="https://..."
+      aria-label="Extra image URL"
+      class="image-url input"
+    />
+    <button
+      type="button"
+      aria-label="Remove image"
+      class="flex size-11 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-subtle hover:text-error"
+    >
+      ✕
+    </button>
+  `;
+
+  const input = row.querySelector("input");
+  setupPreview(input, row.querySelector("img"));
+
+  row.querySelector("button").addEventListener("click", () => {
+    row.remove();
+    addImageBtn.focus(); // keep keyboard users in the same place
+  });
+
+  imageRows.append(row);
+  input.focus(); // ready to paste
+}
+
+setupPreview(mainImageUrl, mainPreview);
+addImageBtn.addEventListener("click", addImageRow);
+
 /**
  * Reads the values from the form.
  * @returns {Object} The form values.
