@@ -27,9 +27,13 @@ function bidText(listing) {
  * @param {Object} listing - A listing from the API.
  * @param {Object} [options={}] - Extra settings.
  * @param {boolean} [options.showActions=false] - Show the edit and delete icons (own listings).
+ * @param {number|null} [options.myBid=null] - My highest bid. If set, shows "Your bid" instead of the current bid.
  * @returns {string} The row HTML (an <li>).
  */
-export function createListingRow(listing, { showActions = false } = {}) {
+export function createListingRow(
+  listing,
+  { showActions = false, myBid = null } = {},
+) {
   const image = listing.media?.[0];
   const url = `${BASE}listing/?id=${listing.id}`;
   const title = escapeHtml(listing.title);
@@ -71,7 +75,7 @@ export function createListingRow(listing, { showActions = false } = {}) {
         <h3 class="truncate font-heading font-semibold">
           <a href="${url}" class="hover:underline">${title}</a>
         </h3>
-        <p class="mt-1 flex items-center gap-1.5 text-sm">${diamondIcon()} ${bidText(listing)}</p>
+                <p class="mt-1 flex items-center gap-1.5 text-sm">${diamondIcon()} ${myBid !== null ? `Your bid: ${myBid}` : bidText(listing)}</p>
         <p class="mt-0.5 text-sm text-text-muted">${timeLeft(listing.endsAt)}</p>
       </div>
       ${actionsHtml}

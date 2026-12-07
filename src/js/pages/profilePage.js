@@ -3,8 +3,13 @@
 import { renderHeader } from "../ui/header.js";
 import { requireLogin } from "../utils/authGuard.js";
 import { showMessage } from "../ui/messages.js";
-import { load } from "../utils/storage.js";
-import { getProfile, getProfileListings } from "../api/profiles.js";
+import { load, save } from "../utils/storage.js";
+import {
+  getProfile,
+  getProfileListings,
+  updateProfile,
+  getProfileBids,
+} from "../api/profiles.js";
 import { deleteListing } from "../api/listings.js";
 import { createListingRow } from "../ui/listingRow.js";
 import { confirmModal } from "../ui/modal.js";
@@ -120,6 +125,134 @@ listingsPanel.addEventListener("click", async (event) => {
   }
 });
 
+const editDialog = document.getElementById("editProfileDialog");
+const editForm = document.getElementById("editProfileForm");
+const editMessage = document.getElementById("editProfileMessage");
+const saveProfileBtn = document.getElementById("saveProfileBtn");
+
+// The profile shown on the page, so the modal can fill in the current values
+let currentProfile = null;
+
+/**
+ * Fills in the modal with the current values and opens it.
+ */
+function openEditProfile() {
+  if (!currentProfile) return; // profile not loaded yet
+
+  document.getElementById("avatarUrl").value = currentProfile.avatar?.url ?? "";
+  document.getElementById("bannerUrl").value = currentProfile.banner?.url ?? "";
+  document.getElementById("bio").value = currentProfile.bio ?? "";
+  editMessage.classList.add("hidden");
+
+  editDialog.showModal();
+}
+
+document
+  .getElementById("editProfileBtn")
+  .addEventListener("click", openEditProfile);
+document
+  .getElementById("cancelEditBtn")
+  .addEventListener("click", () => editDialog.close());
+
+/**
+ * Changes the avatar in the header too, so it matches the new one.
+ * @param {string} oldUrl - The old avatar URL.
+ * @param {string} newUrl - The new avatar URL.
+ */
+function updateHeaderAvatar(oldUrl, newUrl) {
+  document.querySelectorAll("header img").forEach((img) => {
+    if (img.src === oldUrl) img.src = newUrl;
+  });
+}
+
+editForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = currentProfile.name;
+
+  // Only send image URLs that are filled in. Empty = keep the old image.
+  const changes = { bio: document.getElementById("bio").value.trim() };
+  const avatarUrl = document.getElementById("avatarUrl").value.trim();
+  const bannerUrl = document.getElementById("bannerUrl").value.trim();
+
+  if (avatarUrl) {
+    changes.avatar = { url: avatarUrl, alt: `${name}'s avatar` };
+  }
+  if (bannerUrl) {
+    changes.banner = { url: bannerUrl, alt: `${name}'s banner` };
+  }
+
+  saveProfileBtn.disabled = true;
+
+  try {
+    const updated = await updateProfile(name, changes);
+
+    // Update the header and the saved user, so other pages show the new avatar
+    updateHeaderAvatar(currentProfile.avatar?.url, updated.avatar?.url);
+    save("user", {
+      ...load("user"),
+      avatar: updated.avatar,
+      banner: updated.banner,
+      bio: updated.bio,
+    });
+
+    // Show the changes on the page without a reload
+    currentProfile = updated;
+    showProfile(updated);
+    editDialog.close();
+  } catch (error) {
+    showMessage(editMessage, `Could not save changes. ${error.message}`);
+  } finally {
+    saveProfileBtn.disabled = false; // runs both after success and error
+  }
+});
+
+/**
+ * Groups bids by listing, so each listing shows only once
+ * with my highest bid on it.
+ * @param {Object[]} bids - My bids from the API, with listing included.
+ * @returns {{listing: Object, myBid: number}[]} One entry per listing.
+ */
+function groupBidsByListing(bids) {
+  const byListing = new Map(); // listing id -> { listing, myBid }
+
+  bids.forEach((bid) => {
+    if (!bid.listing) return; // the listing may have been deleted
+
+    const saved = byListing.get(bid.listing.id);
+    if (!saved || bid.amount > saved.myBid) {
+      byListing.set(bid.listing.id, {
+        listing: bid.listing,
+        myBid: bid.amount,
+      });
+    }
+  });
+
+  return [...byListing.values()];
+}
+
+/**
+ * Loads my bids and shows them in the My bids tab.
+ * @param {string} name - My profile name.
+ */
+async function loadMyBids(name) {
+  try {
+    const { data: bids } = await getProfileBids(name);
+    const items = groupBidsByListing(bids);
+
+    if (!items.length) {
+      bidsPanel.innerHTML = `<p class="text-sm text-text-muted">You haven't bid on anything yet.</p>`;
+      return;
+    }
+
+    const rows = items
+      .map(({ listing, myBid }) => createListingRow(listing, { myBid }))
+      .join("");
+    bidsPanel.innerHTML = `<ul>${rows}</ul>`;
+  } catch (error) {
+    bidsPanel.innerHTML = `<p class="text-sm text-error">Could not load your bids. ${error.message}</p>`;
+  }
+}
+
 /**
  * Loads the logged-in student's profile and shows it.
  */
@@ -128,8 +261,10 @@ async function init() {
 
   try {
     const profile = await getProfile(user.name);
+    currentProfile = profile;
     showProfile(profile);
     loadMyListings(user.name);
+    loadMyBids(user.name);
   } catch (error) {
     showMessage(
       document.getElementById("profileMessage"),
