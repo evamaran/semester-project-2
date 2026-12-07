@@ -3,7 +3,13 @@
 
 import { renderHeader } from "../ui/header.js";
 import { requireLogin } from "../utils/authGuard.js";
-import { createListing, getListing, updateListing } from "../api/listings.js";
+import {
+  createListing,
+  getListing,
+  updateListing,
+  deleteListing,
+} from "../api/listings.js";
+import { confirmModal } from "../ui/modal.js";
 import { showMessage } from "../ui/messages.js";
 import { load } from "../utils/storage.js";
 
@@ -267,6 +273,36 @@ function fillForm(listing) {
 }
 
 /**
+ * Shows the Delete button if the listing has no bids, and makes it work.
+ * @param {Object} listing - A listing from the API.
+ */
+function setupDelete(listing) {
+  const deleteBtn = document.getElementById("deleteBtn");
+
+  // Listings with bids can't be deleted
+  if (listing.bids?.length) return;
+
+  deleteBtn.classList.remove("hidden");
+
+  deleteBtn.addEventListener("click", async () => {
+    const confirmed = await confirmModal({
+      title: "Delete this listing?",
+      message: `"${listing.title}" will be removed. This can't be undone.`,
+    });
+    if (!confirmed) return;
+
+    deleteBtn.disabled = true;
+    try {
+      await deleteListing(listing.id);
+      window.location.href = `${import.meta.env.BASE_URL}profile/`;
+    } catch (error) {
+      showMessage(formMessage, `Could not delete listing. ${error.message}`);
+      deleteBtn.disabled = false;
+    }
+  });
+}
+
+/**
  * In edit mode: changes the texts, loads the listing and fills in the form.
  */
 async function initEdit() {
@@ -288,6 +324,7 @@ async function initEdit() {
     }
 
     fillForm(listing);
+    setupDelete(listing);
   } catch (error) {
     showMessage(formMessage, `Could not load the listing. ${error.message}`);
     submitBtn.disabled = true;

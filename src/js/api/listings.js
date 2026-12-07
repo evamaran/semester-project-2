@@ -107,3 +107,13 @@ export async function updateListing(id, listing) {
     body: JSON.stringify(listing),
   });
 }
+
+/**
+ * Deletes a listing. Only the owner can do this.
+ * @param {string} id - The listing ID.
+ * @returns {Promise<null>} Nothing (the API answers with 204 No Content).
+ * @throws {Error} If the API request fails.
+ */
+export async function deleteListing(id) {
+  return apiRequest(`${API_LISTINGS}/${id}`, { method: "DELETE" });
+}
