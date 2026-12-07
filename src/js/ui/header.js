@@ -230,6 +230,6 @@ export async function renderHeader() {
         `Your credits: ${profile.credits}. Go to your profile`,
       );
   } catch {
-    credits.textContent = "–";
+    credits.textContent = "-";
   }
 }

@@ -56,7 +56,7 @@ function galleryHtml(media = [], title = "") {
   const mainImage = /* html */ `
     <div class="aspect-4/3 w-full overflow-hidden rounded-xl bg-subtle">
       <img id="mainImage" src="${escapeHtml(main.url)}" alt="${escapeHtml(main.alt || title)}"
-        class="size-full object-cover">
+        class="size-full object-contain">
     </div>
   `;
 

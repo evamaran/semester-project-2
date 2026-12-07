@@ -74,3 +74,21 @@ export async function getListing(id) {
 
   return apiRequest(`${API_LISTINGS}/${id}?${params}`);
 }
+
+/**
+ * Creates a new listing. The user must be logged in.
+ * @param {Object} listing - The listing to create.
+ * @param {string} listing.title - The title (required).
+ * @param {string} [listing.description] - The description.
+ * @param {string[]} [listing.tags] - Tags, e.g. ["clothes", "Like new"].
+ * @param {Object[]} [listing.media] - Images as { url, alt }.
+ * @param {string} listing.endsAt - When the auction ends, as an ISO date string.
+ * @returns {Promise<{data: Object, meta: Object}>} The new listing.
+ * @throws {Error} If the API request fails.
+ */
+export async function createListing(listing) {
+  return apiRequest(API_LISTINGS, {
+    method: "POST",
+    body: JSON.stringify(listing),
+  });
+}
