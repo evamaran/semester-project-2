@@ -145,9 +145,15 @@ function bidFormHtml(listing, currentBid) {
     </p>`;
   }
 
-  // 3. Own listing
+  // 3. Own listing: show a message and an edit button
   if (user.name === listing.seller?.name) {
-    return `<p class="${messageClasses}">This is your listing, so you can't bid on it.</p>`;
+    return `
+      <p class="${messageClasses}">This is your listing, so you can't bid on it.</p>
+      <a href="${BASE}listing/create/?id=${escapeHtml(listing.id)}"
+        class="mt-4 inline-flex min-h-11 items-center rounded-lg border border-border px-6 font-semibold text-text hover:bg-subtle">
+        Edit listing
+      </a>
+    `;
   }
 
   // The bid must be higher than the current bid
