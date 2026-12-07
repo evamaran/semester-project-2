@@ -17,9 +17,106 @@
 
   <body class="bg-background text-text font-body">
     <header class="relative bg-surface border-b border-divider"></header>
-    <main>
-      <h1 class="text-3xl text-purple-500">Profile</h1>
-      <script type="module" src="/src/js/pages/profilePage.js"></script>
+    <main class="pb-10">
+      <p
+        id="profileMessage"
+        role="alert"
+        class="mx-auto hidden max-w-5xl px-4 pt-4 text-sm"
+      ></p>
+
+      <!-- Profile info -->
+      <section class="mx-auto max-w-5xl md:px-4 md:pt-6">
+        <!-- Banner: full width on mobile, rounded on desktop -->
+        <div
+          class="h-36 w-full overflow-hidden bg-subtle md:h-48 md:rounded-2xl"
+        >
+          <img
+            id="profileBanner"
+            src=""
+            alt=""
+            class="hidden size-full object-cover"
+          />
+        </div>
+
+        <div class="px-4">
+          <!-- Avatar + name: centred on mobile, side by side on desktop -->
+          <div
+            class="relative flex flex-col items-center md:flex-row md:items-end md:gap-4"
+          >
+            <img
+              id="profileAvatar"
+              src=""
+              alt=""
+              class="-mt-12 size-24 rounded-2xl border-4 border-background bg-subtle object-cover"
+            />
+            <div class="text-center md:pb-1 md:text-left">
+              <h1
+                id="profileName"
+                class="mt-2 font-heading text-2xl font-bold sm:text-3xl"
+              >
+                &nbsp;
+              </h1>
+              <!-- Top right on mobile, under the name on desktop -->
+              <button
+                type="button"
+                id="editProfileBtn"
+                class="absolute right-0 top-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline md:static"
+              >
+                ✎ Edit profile
+              </button>
+            </div>
+          </div>
+
+          <p id="profileBio" class="mt-4 max-w-2xl text-sm"></p>
+        </div>
+      </section>
+
+      <!-- My listings | My bids -->
+      <section
+        class="mx-4 mt-8 rounded-2xl border border-border bg-surface p-4 sm:mx-auto sm:max-w-md sm:p-6"
+      >
+        <div
+          role="tablist"
+          aria-label="My listings and bids"
+          class="mb-6 grid grid-cols-2 border-b border-divider"
+        >
+          <button
+            type="button"
+            id="listingsTab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="listingsPanel"
+            class="py-3 font-heading font-semibold text-primary border-b-2 border-primary"
+          >
+            My listings
+          </button>
+          <button
+            type="button"
+            id="bidsTab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="bidsPanel"
+            class="py-3 font-heading font-semibold text-text-muted border-b-2 border-transparent"
+          >
+            My bids
+          </button>
+        </div>
+
+        <div
+          id="listingsPanel"
+          role="tabpanel"
+          aria-labelledby="listingsTab"
+        ></div>
+        <div
+          id="bidsPanel"
+          role="tabpanel"
+          aria-labelledby="bidsTab"
+          class="hidden"
+        ></div>
+        <div id="bidsPanel" class="hidden"></div>
+      </section>
     </main>
+
+    <script type="module" src="/src/js/pages/profilePage.js"></script>
   </body>
 </html>
