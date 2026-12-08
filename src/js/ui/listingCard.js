@@ -41,7 +41,7 @@ export function createListingCard(listing) {
     ? `<span class="sr-only">Current bid:</span> ${Math.max(...bids.map((bid) => bid.amount))}`
     : "No bids yet";
 
-  // Grey box if the seller didn't add an image
+  // Gray box if the seller didn't add an image
   const imageHtml = image
     ? `<img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.alt || listing.title)}" class="aspect-4/3 w-full object-cover">`
     : `<div class="grid aspect-4/3 w-full place-items-center bg-subtle text-sm text-text-muted">No image</div>`;

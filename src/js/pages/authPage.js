@@ -13,22 +13,16 @@ const registerForm = document.getElementById("registerForm");
 const loginMessage = document.getElementById("loginMessage");
 const registerMessage = document.getElementById("registerMessage");
 
-/**
- * Styles a tab button as active or inactive.
- * @param {HTMLButtonElement} button - The tab button to style.
- * @param {boolean} isActive - True if this tab is the one being shown.
- */
+// Marks a tab as active or inactive (color and underline)
 function setTabStyle(button, isActive) {
+  button.setAttribute("aria-pressed", String(isActive));
   button.classList.toggle("text-primary", isActive);
   button.classList.toggle("border-primary", isActive);
   button.classList.toggle("text-text-muted", !isActive);
   button.classList.toggle("border-transparent", !isActive);
 }
 
-/**
- * Switches between the Login and Register forms.
- * @param {string} tab - The tab to display.
- */
+// Switches between the Login and Register forms
 function showTab(tab) {
   const isLogin = tab === "login";
   loginForm.classList.toggle("hidden", !isLogin);
@@ -40,10 +34,7 @@ function showTab(tab) {
 loginTab.addEventListener("click", () => showTab("login"));
 registerTab.addEventListener("click", () => showTab("register"));
 
-/** Handles user registration.
- * @param {Event} event - The form submission event.
- * @returns {Promise<void>} A promise that resolves when the registration is complete.
- */
+// Register: check the input, send it to the API, then show the login tab
 registerForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -89,10 +80,7 @@ registerForm.addEventListener("submit", async (event) => {
   }
 });
 
-/** Handles user login.
- * @param {Event} event - The form submission event.
- * @returns {Promise<void>} A promise that resolves when the login is complete.
- */
+// Log in: send to the API, then go to the front page
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 

@@ -38,8 +38,9 @@
           />
         </div>
 
-        <div class="px-4">
-          <!-- Avatar + name: centred on mobile, side by side on desktop -->
+        <!-- Same width as the listings card on desktop -->
+        <div class="mx-auto max-w-2xl px-4 md:px-0">
+          <!-- Avatar, name and credits: stacked on mobile, one row on desktop -->
           <div
             class="relative flex flex-col items-center md:flex-row md:items-end md:gap-4"
           >
@@ -54,7 +55,7 @@
                 id="profileName"
                 class="mt-2 font-heading text-2xl font-bold sm:text-3xl"
               >
-                &nbsp;
+                Loading...
               </h1>
               <!-- Top right on mobile, under the name on desktop -->
               <button
@@ -62,12 +63,32 @@
                 id="editProfileBtn"
                 class="absolute right-0 top-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline md:static"
               >
-                ✎ Edit profile
+                <svg
+                  class="size-3.5"
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="currentColor"
+                    d="M11.4723 0.21934C11.3317 0.0788896 11.141 0 10.9423 0C10.7435 0 10.5529 0.0788896 10.4123 0.21934L1.21928 9.41134C1.12529 9.50538 1.05799 9.62273 1.02428 9.75134L0.0242766 13.5813C-0.00873432 13.7079 -0.0080686 13.8409 0.0262073 13.9671C0.0604832 14.0934 0.127177 14.2085 0.21967 14.3009C0.312162 14.3934 0.427237 14.4601 0.55347 14.4944C0.679704 14.5287 0.812707 14.5294 0.939277 14.4963L4.76728 13.4963C4.89636 13.4625 5.01407 13.3948 5.10828 13.3003L14.3003 4.10834C14.4407 3.96771 14.5196 3.77709 14.5196 3.57834C14.5196 3.37959 14.4407 3.18897 14.3003 3.04834L11.4723 0.21934ZM2.42328 10.3283L10.9423 1.81034L12.7093 3.57734L4.19128 12.0963L1.79828 12.7213L2.42328 10.3283Z"
+                  />
+                </svg>
+                Edit profile
               </button>
             </div>
+
+            <!-- Credits: under the name on mobile, far right on desktop -->
+            <div
+              id="profileCredits"
+              class="mt-2 text-center md:mt-0 md:ml-auto md:pb-1 md:text-right"
+            ></div>
           </div>
 
-          <p id="profileBio" class="mt-4 max-w-2xl text-sm"></p>
+          <p id="profileBio" class="mt-4 text-sm"></p>
         </div>
       </section>
 
@@ -76,16 +97,11 @@
         <section
           class="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-4 sm:p-6"
         >
-          <div
-            role="tablist"
-            aria-label="My listings and bids"
-            class="mb-6 grid grid-cols-2 border-b border-divider"
-          >
+          <div class="mb-6 grid grid-cols-2 border-b border-divider">
             <button
               type="button"
               id="listingsTab"
-              role="tab"
-              aria-selected="true"
+              aria-pressed="true"
               aria-controls="listingsPanel"
               class="py-3 font-heading font-semibold text-primary border-b-2 border-primary"
             >
@@ -94,8 +110,7 @@
             <button
               type="button"
               id="bidsTab"
-              role="tab"
-              aria-selected="false"
+              aria-pressed="false"
               aria-controls="bidsPanel"
               class="py-3 font-heading font-semibold text-text-muted border-b-2 border-transparent"
             >
@@ -103,17 +118,7 @@
             </button>
           </div>
 
-          <div
-            id="listingsPanel"
-            role="tabpanel"
-            aria-labelledby="listingsTab"
-          ></div>
-          <div
-            id="bidsPanel"
-            role="tabpanel"
-            aria-labelledby="bidsTab"
-            class="hidden"
-          ></div>
+          <div id="listingsPanel"></div>
           <div id="bidsPanel" class="hidden"></div>
         </section>
       </div>

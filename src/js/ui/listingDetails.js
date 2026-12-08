@@ -5,27 +5,19 @@ import { load } from "../utils/storage.js";
 
 const BASE = import.meta.env.BASE_URL;
 
-/**
- * Builds the tag chips. Returns nothing if there are no tags.
- * @param {string[]} tags - The tags from the API.
- * @returns {string} The tags HTML.
- */
+// Tag chips, or nothing if there are no tags
 function tagsHtml(tags = []) {
   if (!tags.length) return "";
   const items = tags
     .map(
       (tag) =>
-        `<li class="rounded-full border border-border bg-surface px-3 py-1 text-sm">${escapeHtml(tag)}</li>`,
+        `<li class="rounded-full border border-border bg-surface px-3 py-1 text-sm capitalize">${escapeHtml(tag)}</li>`,
     )
     .join("");
   return `<ul class="mt-4 flex flex-wrap gap-2" aria-label="Tags">${items}</ul>`;
 }
 
-/**
- * Builds the seller name with avatar.
- * @param {Object} seller - The seller from the API.
- * @returns {string} The seller HTML.
- */
+// Seller name with avatar
 function sellerHtml(seller) {
   if (!seller) return "";
   const avatar = seller.avatar?.url
@@ -54,7 +46,7 @@ function galleryHtml(media = [], title = "") {
 
   const main = media[0];
   const mainImage = /* html */ `
-    <div class="aspect-4/3 w-full overflow-hidden rounded-xl bg-subtle">
+    <div class="aspect-4/3 w-full overflow-hidden rounded-xl bg-background">
       <img id="mainImage" src="${escapeHtml(main.url)}" alt="${escapeHtml(main.alt || title)}"
         class="size-full object-contain">
     </div>

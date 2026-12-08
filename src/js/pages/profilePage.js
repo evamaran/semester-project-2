@@ -13,29 +13,23 @@ import {
 import { deleteListing } from "../api/listings.js";
 import { createListingRow } from "../ui/listingRow.js";
 import { confirmModal } from "../ui/modal.js";
+import { diamondIcon } from "../ui/icons.js";
 
 const listingsTab = document.getElementById("listingsTab");
 const bidsTab = document.getElementById("bidsTab");
 const listingsPanel = document.getElementById("listingsPanel");
 const bidsPanel = document.getElementById("bidsPanel");
 
-/**
- * Styles a tab button as active or inactive.
- * @param {HTMLButtonElement} button - The tab button to style.
- * @param {boolean} isActive - True if this tab is the one being shown.
- */
+// Marks a tab as active or inactive (color, underline and aria-pressed)
 function setTabStyle(button, isActive) {
-  button.setAttribute("aria-selected", String(isActive));
+  button.setAttribute("aria-pressed", String(isActive));
   button.classList.toggle("text-primary", isActive);
   button.classList.toggle("border-primary", isActive);
   button.classList.toggle("text-text-muted", !isActive);
   button.classList.toggle("border-transparent", !isActive);
 }
 
-/**
- * Switches between the My listings and My bids tabs.
- * @param {"listings"|"bids"} tab - The tab to show.
- */
+// Switches between the My listings and My bids tabs
 function showTab(tab) {
   const isListings = tab === "listings";
   listingsPanel.classList.toggle("hidden", !isListings);
@@ -47,10 +41,7 @@ function showTab(tab) {
 listingsTab.addEventListener("click", () => showTab("listings"));
 bidsTab.addEventListener("click", () => showTab("bids"));
 
-/**
- * Shows the banner, avatar, name and bio on the page.
- * @param {Object} profile - A profile from the API.
- */
+// Shows the banner, avatar, name, bio and credits
 function showProfile(profile) {
   const banner = document.getElementById("profileBanner");
   if (profile.banner?.url) {
@@ -66,6 +57,13 @@ function showProfile(profile) {
   document.getElementById("profileName").textContent = profile.name;
   document.getElementById("profileBio").textContent =
     profile.bio || "No bio yet.";
+  document.getElementById("profileCredits").innerHTML = `
+    <p class="text-sm font-semibold text-text-muted">Credits</p>
+    <p class="flex items-center justify-center gap-2 md:justify-end">
+      ${diamondIcon("size-6 text-primary")}
+      <span class="font-heading text-2xl font-bold">${profile.credits}</span>
+    </p>
+  `;
   document.title = `${profile.name} | Re:Market`;
 }
 
@@ -133,9 +131,7 @@ const saveProfileBtn = document.getElementById("saveProfileBtn");
 // The profile shown on the page, so the modal can fill in the current values
 let currentProfile = null;
 
-/**
- * Fills in the modal with the current values and opens it.
- */
+// Fills in the modal with the current values and opens it
 function openEditProfile() {
   if (!currentProfile) return; // profile not loaded yet
 
@@ -154,11 +150,7 @@ document
   .getElementById("cancelEditBtn")
   .addEventListener("click", () => editDialog.close());
 
-/**
- * Changes the avatar in the header too, so it matches the new one.
- * @param {string} oldUrl - The old avatar URL.
- * @param {string} newUrl - The new avatar URL.
- */
+// Changes the avatar in the header too, so it matches the new one
 function updateHeaderAvatar(oldUrl, newUrl) {
   document.querySelectorAll("header img").forEach((img) => {
     if (img.src === oldUrl) img.src = newUrl;
@@ -253,9 +245,7 @@ async function loadMyBids(name) {
   }
 }
 
-/**
- * Loads the logged-in student's profile and shows it.
- */
+// Loads my profile, listings and bids
 async function init() {
   const user = load("user");
 

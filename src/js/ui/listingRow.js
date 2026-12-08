@@ -1,12 +1,8 @@
 import { timeLeft } from "../utils/time.js";
 import { escapeHtml } from "../utils/escapeHtml.js";
-import { diamondIcon } from "./icons.js";
+import { diamondIcon, pencilIcon, trashIcon } from "./icons.js";
 
 const BASE = import.meta.env.BASE_URL;
-
-// Simple outline icons. Can be swapped for the Basil icons later.
-const pencilIcon = `<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>`;
-const trashIcon = `<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>`;
 
 /**
  * Builds the bid line, e.g. "Current bid: 30", "Winning bid: 30" or "No bids yet".
@@ -39,7 +35,7 @@ export function createListingRow(
   const title = escapeHtml(listing.title);
   const hasBids = (listing.bids ?? []).length > 0;
 
-  // Grey box if there is no image
+  // Gray box if there is no image
   const imageHtml = image
     ? `<img src="${escapeHtml(image.url)}" alt="" class="size-full object-cover">`
     : "";
@@ -52,14 +48,14 @@ export function createListingRow(
       : `<button type="button" data-delete-id="${listing.id}" data-title="${title}"
           aria-label="Delete ${title}"
           class="flex size-11 items-center justify-center rounded-lg text-text-muted hover:bg-subtle hover:text-error">
-          ${trashIcon}
+          ${trashIcon()}
         </button>`;
 
     actionsHtml = `
       <div class="flex shrink-0 items-start">
         <a href="${BASE}listing/create/?id=${listing.id}" aria-label="Edit ${title}"
           class="flex size-11 items-center justify-center rounded-lg text-text-muted hover:bg-subtle hover:text-primary">
-          ${pencilIcon}
+          ${pencilIcon()}
         </a>
         ${deleteButton}
       </div>`;

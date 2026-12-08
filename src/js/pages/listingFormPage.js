@@ -12,6 +12,7 @@ import {
 import { confirmModal } from "../ui/modal.js";
 import { showMessage } from "../ui/messages.js";
 import { load } from "../utils/storage.js";
+import { closeIcon } from "../ui/icons.js";
 
 if (requireLogin()) {
   renderHeader();
@@ -74,7 +75,7 @@ function addImageRow(url = "") {
       aria-label="Remove image"
       class="flex size-11 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-subtle hover:text-error"
     >
-      ✕
+            ${closeIcon()}
     </button>
   `;
 
@@ -101,10 +102,7 @@ setupPreview(mainImageUrl, mainPreview);
 // Arrow function, so the click event isn't passed in as the url
 addImageBtn.addEventListener("click", () => addImageRow());
 
-/**
- * Reads the values from the form.
- * @returns {Object} The form values.
- */
+// Reads all values from the form
 function getFormValues() {
   // All image fields have the class "image-url". Skip empty ones.
   const imageUrls = [...document.querySelectorAll(".image-url")]
@@ -121,9 +119,7 @@ function getFormValues() {
   };
 }
 
-/**
- * Hides all error messages and removes the red "invalid" marks.
- */
+// Hides all error messages and removes the "invalid" marks
 function clearErrors() {
   form.querySelectorAll("[id$='Error']").forEach((error) => {
     error.classList.add("hidden");
@@ -133,11 +129,7 @@ function clearErrors() {
   });
 }
 
-/**
- * Shows an error under a field and marks the field as invalid.
- * @param {string} fieldId - The id of the field, e.g. "title".
- * @param {string} text - The error message.
- */
+// Shows an error under a field and marks the field as invalid
 function showFieldError(fieldId, text) {
   showMessage(document.getElementById(`${fieldId}Error`), text);
   document.getElementById(fieldId).setAttribute("aria-invalid", "true");
@@ -244,10 +236,7 @@ function toLocalInputValue(isoDate) {
   return date.toISOString().slice(0, 16);
 }
 
-/**
- * Fills in the form with the listing's values.
- * @param {Object} listing - A listing from the API.
- */
+// Fills in the form with the listing's values (edit mode)
 function fillForm(listing) {
   document.getElementById("title").value = listing.title;
   document.getElementById("description").value = listing.description ?? "";
@@ -302,9 +291,7 @@ function setupDelete(listing) {
   });
 }
 
-/**
- * In edit mode: changes the texts, loads the listing and fills in the form.
- */
+// Edit mode: changes the texts, loads the listing and fills in the form
 async function initEdit() {
   if (!isEdit) return;
 
