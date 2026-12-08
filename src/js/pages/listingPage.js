@@ -28,10 +28,7 @@ function setupGallery(media = [], title = "") {
 
   let current = 0; // the image showing now
 
-  /**
-   * Shows the image with the given index and marks its thumbnail.
-   * @param {number} index - Which image to show.
-   */
+  // Shows the image with the given index and marks its thumbnail
   function showImage(index) {
     // Wrap around: after the last image comes the first, and the other way
     current = (index + media.length) % media.length;
@@ -106,9 +103,7 @@ function setupBidForm(listingId, minBid) {
   });
 }
 
-/**
- * Loads the listing from the URL id and shows it on the page.
- */
+// Loads the listing from the id in the address and shows it
 async function init() {
   const container = document.getElementById("listingContainer");
   const message = document.getElementById("listingMessage");

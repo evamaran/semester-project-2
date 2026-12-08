@@ -28,6 +28,6 @@
     @apply mb-2 block font-body text-sm font-medium text-text;
   }
   .input {
-    @apply w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary;
+    @apply w-full rounded-lg border border-border bg-background px-4 py-3 font-body text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
