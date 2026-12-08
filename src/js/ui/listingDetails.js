@@ -15,7 +15,7 @@ function tagsHtml(tags = []) {
   const items = tags
     .map(
       (tag) =>
-        `<li class="rounded-full border border-border bg-surface px-3 py-1 text-sm">${escapeHtml(tag)}</li>`,
+        `<li class="rounded-full border border-border bg-surface px-3 py-1 text-sm capitalize">${escapeHtml(tag)}</li>`,
     )
     .join("");
   return `<ul class="mt-4 flex flex-wrap gap-2" aria-label="Tags">${items}</ul>`;
@@ -54,7 +54,7 @@ function galleryHtml(media = [], title = "") {
 
   const main = media[0];
   const mainImage = /* html */ `
-    <div class="aspect-4/3 w-full overflow-hidden rounded-xl bg-subtle">
+    <div class="aspect-4/3 w-full overflow-hidden rounded-xl bg-background">
       <img id="mainImage" src="${escapeHtml(main.url)}" alt="${escapeHtml(main.alt || title)}"
         class="size-full object-contain">
     </div>
