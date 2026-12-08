@@ -12,6 +12,7 @@ import {
 import { confirmModal } from "../ui/modal.js";
 import { showMessage } from "../ui/messages.js";
 import { load } from "../utils/storage.js";
+import { closeIcon } from "../ui/icons.js";
 
 if (requireLogin()) {
   renderHeader();
@@ -74,7 +75,7 @@ function addImageRow(url = "") {
       aria-label="Remove image"
       class="flex size-11 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-subtle hover:text-error"
     >
-      ✕
+            ${closeIcon()}
     </button>
   `;
 
