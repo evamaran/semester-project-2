@@ -13,6 +13,7 @@ import {
 import { deleteListing } from "../api/listings.js";
 import { createListingRow } from "../ui/listingRow.js";
 import { confirmModal } from "../ui/modal.js";
+import { diamondIcon } from "../ui/icons.js";
 
 const listingsTab = document.getElementById("listingsTab");
 const bidsTab = document.getElementById("bidsTab");
@@ -66,6 +67,13 @@ function showProfile(profile) {
   document.getElementById("profileName").textContent = profile.name;
   document.getElementById("profileBio").textContent =
     profile.bio || "No bio yet.";
+  document.getElementById("profileCredits").innerHTML = `
+    <p class="text-sm font-semibold text-text-muted">Credits</p>
+    <p class="flex items-center justify-center gap-2 md:justify-end">
+      ${diamondIcon("size-6 text-primary")}
+      <span class="font-heading text-2xl font-bold">${profile.credits}</span>
+    </p>
+  `;
   document.title = `${profile.name} | Re:Market`;
 }
 

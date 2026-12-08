@@ -38,8 +38,9 @@
           />
         </div>
 
-        <div class="px-4">
-          <!-- Avatar + name: centred on mobile, side by side on desktop -->
+        <!-- Same width as the listings card on desktop -->
+        <div class="mx-auto max-w-2xl px-4 md:px-0">
+          <!-- Avatar, name and credits: stacked on mobile, one row on desktop -->
           <div
             class="relative flex flex-col items-center md:flex-row md:items-end md:gap-4"
           >
@@ -54,7 +55,7 @@
                 id="profileName"
                 class="mt-2 font-heading text-2xl font-bold sm:text-3xl"
               >
-                &nbsp;
+                Loading...
               </h1>
               <!-- Top right on mobile, under the name on desktop -->
               <button
@@ -65,9 +66,15 @@
                 ✎ Edit profile
               </button>
             </div>
+
+            <!-- Credits: under the name on mobile, far right on desktop -->
+            <div
+              id="profileCredits"
+              class="mt-2 text-center md:mt-0 md:ml-auto md:pb-1 md:text-right"
+            ></div>
           </div>
 
-          <p id="profileBio" class="mt-4 max-w-2xl text-sm"></p>
+          <p id="profileBio" class="mt-4 text-sm"></p>
         </div>
       </section>
 
