@@ -1,6 +1,6 @@
 /**
  * Diamond icon used for credits and bids.
- * @param {string} [classes="size-4 text-primary"] - Tailwind classes for size and colour.
+ * @param {string} [classes="size-4 text-primary"] - Tailwind classes for size and color.
  * @returns {string} The SVG HTML.
  */
 export function diamondIcon(classes = "size-4 text-primary") {

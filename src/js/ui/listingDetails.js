@@ -5,11 +5,7 @@ import { load } from "../utils/storage.js";
 
 const BASE = import.meta.env.BASE_URL;
 
-/**
- * Builds the tag chips. Returns nothing if there are no tags.
- * @param {string[]} tags - The tags from the API.
- * @returns {string} The tags HTML.
- */
+// Tag chips, or nothing if there are no tags
 function tagsHtml(tags = []) {
   if (!tags.length) return "";
   const items = tags
@@ -21,11 +17,7 @@ function tagsHtml(tags = []) {
   return `<ul class="mt-4 flex flex-wrap gap-2" aria-label="Tags">${items}</ul>`;
 }
 
-/**
- * Builds the seller name with avatar.
- * @param {Object} seller - The seller from the API.
- * @returns {string} The seller HTML.
- */
+// Seller name with avatar
 function sellerHtml(seller) {
   if (!seller) return "";
   const avatar = seller.avatar?.url

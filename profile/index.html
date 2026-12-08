@@ -97,16 +97,11 @@
         <section
           class="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-4 sm:p-6"
         >
-          <div
-            role="tablist"
-            aria-label="My listings and bids"
-            class="mb-6 grid grid-cols-2 border-b border-divider"
-          >
+          <div class="mb-6 grid grid-cols-2 border-b border-divider">
             <button
               type="button"
               id="listingsTab"
-              role="tab"
-              aria-selected="true"
+              aria-pressed="true"
               aria-controls="listingsPanel"
               class="py-3 font-heading font-semibold text-primary border-b-2 border-primary"
             >
@@ -115,8 +110,7 @@
             <button
               type="button"
               id="bidsTab"
-              role="tab"
-              aria-selected="false"
+              aria-pressed="false"
               aria-controls="bidsPanel"
               class="py-3 font-heading font-semibold text-text-muted border-b-2 border-transparent"
             >
@@ -124,17 +118,7 @@
             </button>
           </div>
 
-          <div
-            id="listingsPanel"
-            role="tabpanel"
-            aria-labelledby="listingsTab"
-          ></div>
-          <div
-            id="bidsPanel"
-            role="tabpanel"
-            aria-labelledby="bidsTab"
-            class="hidden"
-          ></div>
+          <div id="listingsPanel"></div>
           <div id="bidsPanel" class="hidden"></div>
         </section>
       </div>

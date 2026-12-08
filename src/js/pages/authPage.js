@@ -13,8 +13,9 @@ const registerForm = document.getElementById("registerForm");
 const loginMessage = document.getElementById("loginMessage");
 const registerMessage = document.getElementById("registerMessage");
 
-// Marks a tab as active or inactive (colour and underline)
+// Marks a tab as active or inactive (color and underline)
 function setTabStyle(button, isActive) {
+  button.setAttribute("aria-pressed", String(isActive));
   button.classList.toggle("text-primary", isActive);
   button.classList.toggle("border-primary", isActive);
   button.classList.toggle("text-text-muted", !isActive);

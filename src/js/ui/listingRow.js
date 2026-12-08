@@ -35,7 +35,7 @@ export function createListingRow(
   const title = escapeHtml(listing.title);
   const hasBids = (listing.bids ?? []).length > 0;
 
-  // Grey box if there is no image
+  // Gray box if there is no image
   const imageHtml = image
     ? `<img src="${escapeHtml(image.url)}" alt="" class="size-full object-cover">`
     : "";

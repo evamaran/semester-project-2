@@ -20,9 +20,9 @@ const bidsTab = document.getElementById("bidsTab");
 const listingsPanel = document.getElementById("listingsPanel");
 const bidsPanel = document.getElementById("bidsPanel");
 
-// Marks a tab as active or inactive (colour, underline and aria-selected)
+// Marks a tab as active or inactive (color, underline and aria-pressed)
 function setTabStyle(button, isActive) {
-  button.setAttribute("aria-selected", String(isActive));
+  button.setAttribute("aria-pressed", String(isActive));
   button.classList.toggle("text-primary", isActive);
   button.classList.toggle("border-primary", isActive);
   button.classList.toggle("text-text-muted", !isActive);
