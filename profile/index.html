@@ -15,9 +15,9 @@
     <title>Re:Market | Profile</title>
   </head>
 
-  <body class="bg-background text-text font-body">
+  <body class="flex min-h-screen flex-col bg-background text-text font-body">
     <header class="relative bg-surface border-b border-divider"></header>
-    <main class="pb-10">
+    <main class="flex-1 pb-10">
       <p
         id="profileMessage"
         role="alert"
@@ -118,6 +118,20 @@
         </section>
       </div>
     </main>
+
+    <footer class="mt-16 border-t border-divider bg-surface">
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-6 text-center text-sm text-text-muted sm:flex-row sm:justify-between sm:text-left"
+      >
+        <p>© 2026 Re:Market. A student project for Noroff.</p>
+        <a
+          href="/semester-project-2/about/"
+          class="underline hover:text-primary"
+        >
+          Terms and privacy
+        </a>
+      </div>
+    </footer>
 
     <!-- Edit profile modal -->
     <dialog
