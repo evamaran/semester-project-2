@@ -16,6 +16,7 @@ export default defineConfig({
         listing: resolve(__dirname, "listing/index.html"),
         listingForm: resolve(__dirname, "listing/create/index.html"),
         profile: resolve(__dirname, "profile/index.html"),
+        about: resolve(__dirname, "about/index.html"),
       },
     },
   },
