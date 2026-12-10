@@ -8,6 +8,8 @@ import { showMessage } from "../ui/messages.js";
 import { renderHeader } from "../ui/header.js";
 
 renderHeader();
+// No search bar on login page
+document.querySelector('header [role="search"]')?.remove();
 
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
