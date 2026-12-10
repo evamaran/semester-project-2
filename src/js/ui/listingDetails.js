@@ -5,6 +5,15 @@ import { load } from "../utils/storage.js";
 
 const BASE = import.meta.env.BASE_URL;
 
+// Name as a link to the profile when logged in (profiles need login), otherwise plain text
+function profileLink(name) {
+  if (!load("user")) {
+    return `<span class="font-semibold">${escapeHtml(name)}</span>`;
+  }
+  return `<a href="${BASE}profile/?name=${encodeURIComponent(name)}"
+    class="font-semibold text-primary hover:underline">${escapeHtml(name)}</a>`;
+}
+
 // Tag chips, or nothing if there are no tags
 function tagsHtml(tags = []) {
   if (!tags.length) return "";
@@ -27,7 +36,7 @@ function sellerHtml(seller) {
     <p class="mt-4 flex items-center gap-2 text-sm">
       <span class="text-text-muted">Seller:</span>
       ${avatar}
-      <span class="font-semibold">${escapeHtml(seller.name)}</span>
+      ${profileLink(seller.name)}
     </p>
   `;
 }
@@ -105,7 +114,7 @@ function bidHistoryHtml(bids = []) {
       return /* html */ `
         <li class="flex items-center gap-3">
           ${avatar}
-          <span class="flex-1 font-semibold">${escapeHtml(name)}</span>
+          <span class="flex-1">${profileLink(name)}</span>
           <span class="flex items-center gap-1.5">${diamondIcon()} ${bid.amount}</span>
           <time datetime="${bid.created}" class="w-24 text-right text-text-muted">${timeAgo(bid.created)}</time>
         </li>`;

@@ -14,6 +14,7 @@ import { deleteListing } from "../api/listings.js";
 import { createListingRow } from "../ui/listingRow.js";
 import { confirmModal } from "../ui/modal.js";
 import { diamondIcon } from "../ui/icons.js";
+import { escapeHtml } from "../utils/escapeHtml.js";
 
 const listingsTab = document.getElementById("listingsTab");
 const bidsTab = document.getElementById("bidsTab");
@@ -245,20 +246,55 @@ async function loadMyBids(name) {
   }
 }
 
-// Loads my profile, listings and bids
-async function init() {
-  const user = load("user");
+/**
+ * Shows someone else's profile: only their listings, no edit buttons or bids.
+ * @param {string} name - The profile name.
+ */
+async function showOtherProfile(name) {
+  // Remove things that are only for my own profile
+  document.getElementById("editProfileBtn").remove();
+  document.getElementById("profileCredits").remove();
+  document.getElementById("profileTabs").remove();
+
+  const heading = `<h2 class="mb-4 font-heading text-xl font-semibold">${escapeHtml(name)}'s listings</h2>`;
 
   try {
-    const profile = await getProfile(user.name);
+    const { data: listings } = await getProfileListings(name);
+
+    if (!listings.length) {
+      listingsPanel.innerHTML = `${heading}<p class="text-sm text-text-muted">No listings yet.</p>`;
+      return;
+    }
+
+    const rows = listings.map((listing) => createListingRow(listing)).join("");
+    listingsPanel.innerHTML = `${heading}<ul>${rows}</ul>`;
+  } catch (error) {
+    listingsPanel.innerHTML = `<p class="text-sm text-error">Could not load listings. ${error.message}</p>`;
+  }
+}
+
+// Loads the profile from ?name= in the URL, or my own profile if there is no name
+async function init() {
+  const user = load("user");
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name") || user.name;
+  const isOwnProfile = name === user.name;
+
+  try {
+    const profile = await getProfile(name);
     currentProfile = profile;
     showProfile(profile);
-    loadMyListings(user.name);
-    loadMyBids(user.name);
+
+    if (isOwnProfile) {
+      loadMyListings(name);
+      loadMyBids(name);
+    } else {
+      showOtherProfile(name);
+    }
   } catch (error) {
     showMessage(
       document.getElementById("profileMessage"),
-      `Could not load your profile. ${error.message}`,
+      `Could not load the profile. ${error.message}`,
     );
   }
 }
