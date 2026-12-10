@@ -5,6 +5,9 @@ import {
   isValidPassword,
 } from "../utils/validation.js";
 import { showMessage } from "../ui/messages.js";
+import { renderHeader } from "../ui/header.js";
+
+renderHeader();
 
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
