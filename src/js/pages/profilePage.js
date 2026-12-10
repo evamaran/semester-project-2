@@ -77,7 +77,7 @@ const BASE = import.meta.env.BASE_URL;
 async function loadMyListings(name) {
   const createButton = `
     <a href="${BASE}listing/create/"
-      class="mb-4 flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 font-heading font-semibold text-on-primary hover:opacity-90 transition">
+      class="mb-4 flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 font-semibold text-on-primary hover:opacity-90 transition">
       Create new listing
     </a>`;
 
