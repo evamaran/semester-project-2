@@ -46,9 +46,9 @@ function searchHtml() {
     <form action="${BASE}" method="get" role="search" class="relative hidden md:block">
       <label for="headerSearch" class="sr-only">Search listings</label>
       <input type="search" id="headerSearch" name="q" placeholder="Search listings..."
-        class="rounded-full border border-border bg-surface py-2 pl-4 pr-10 text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary">
+        class="rounded-full border border-border bg-surface py-2 pl-4 pr-11 text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary">
       <button type="submit" aria-label="Search"
-        class="absolute right-3 top-1/2 -translate-y-1/2 text-primary">
+        class="absolute right-1 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-primary hover:bg-subtle">
         ${searchIcon()}
       </button>
     </form>
