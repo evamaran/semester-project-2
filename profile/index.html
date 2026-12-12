@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/semester-project-2/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Re:Market | Profile</title>
+    <script type="module" crossorigin src="/semester-project-2/assets/profile-BSAHyB2r.js"></script>
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/header-BSvw8rvz.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/modal-C6OtTt4A.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/messages-C24vQUfI.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/listings-BICAh8iN.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/time-CmNCwnyp.js">
+    <link rel="stylesheet" crossorigin href="/semester-project-2/assets/header-A9EAeiq1.css">
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-background text-text font-body">
+    <header class="relative bg-surface border-b border-divider"></header>
+    <main class="flex-1 pb-10">
+      <p
+        id="profileMessage"
+        role="alert"
+        class="mx-auto hidden max-w-5xl px-4 pt-4 text-sm"
+      ></p>
+
+      <!-- Profile info -->
+      <section class="mx-auto max-w-5xl md:px-4 md:pt-6">
+        <!-- Banner: full width on mobile, rounded on desktop -->
+        <div
+          class="h-36 w-full overflow-hidden bg-subtle md:h-48 md:rounded-2xl"
+        >
+          <img
+            id="profileBanner"
+            src=""
+            alt=""
+            class="hidden size-full object-cover"
+          />
+        </div>
+
+        <!-- Same width as the listings card on desktop -->
+        <div class="mx-auto max-w-2xl px-4 md:px-0">
+          <!-- Avatar, name and credits: stacked on mobile, one row on desktop -->
+          <div
+            class="relative flex flex-col items-center md:flex-row md:items-end md:gap-4"
+          >
+            <img
+              id="profileAvatar"
+              src=""
+              alt=""
+              class="-mt-12 size-24 rounded-2xl border-4 border-background bg-subtle object-cover"
+            />
+            <div class="text-center md:pb-1 md:text-left">
+              <h1
+                id="profileName"
+                class="mt-2 font-heading text-2xl font-bold sm:text-3xl"
+              >
+                Loading...
+              </h1>
+              <!-- Top right on mobile, under the name on desktop -->
+              <button
+                type="button"
+                id="editProfileBtn"
+                class="absolute right-0 top-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline md:static"
+              >
+                <svg
+                  class="size-3.5"
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="currentColor"
+                    d="M11.4723 0.21934C11.3317 0.0788896 11.141 0 10.9423 0C10.7435 0 10.5529 0.0788896 10.4123 0.21934L1.21928 9.41134C1.12529 9.50538 1.05799 9.62273 1.02428 9.75134L0.0242766 13.5813C-0.00873432 13.7079 -0.0080686 13.8409 0.0262073 13.9671C0.0604832 14.0934 0.127177 14.2085 0.21967 14.3009C0.312162 14.3934 0.427237 14.4601 0.55347 14.4944C0.679704 14.5287 0.812707 14.5294 0.939277 14.4963L4.76728 13.4963C4.89636 13.4625 5.01407 13.3948 5.10828 13.3003L14.3003 4.10834C14.4407 3.96771 14.5196 3.77709 14.5196 3.57834C14.5196 3.37959 14.4407 3.18897 14.3003 3.04834L11.4723 0.21934ZM2.42328 10.3283L10.9423 1.81034L12.7093 3.57734L4.19128 12.0963L1.79828 12.7213L2.42328 10.3283Z"
+                  />
+                </svg>
+                Edit profile
+              </button>
+            </div>
+
+            <!-- Credits: under the name on mobile, far right on desktop -->
+            <div
+              id="profileCredits"
+              class="mt-2 text-center md:mt-0 md:ml-auto md:pb-1 md:text-right"
+            ></div>
+          </div>
+
+          <p id="profileBio" class="mt-4 text-sm"></p>
+        </div>
+      </section>
+
+      <!-- My listings | My bids -->
+      <div class="mx-auto mt-8 max-w-5xl px-4 md:px-8">
+        <section
+          class="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-4 sm:p-6"
+        >
+          <div
+            id="profileTabs"
+            class="mb-6 grid grid-cols-2 border-b border-divider"
+          >
+            <button
+              type="button"
+              id="listingsTab"
+              aria-pressed="true"
+              aria-controls="listingsPanel"
+              class="py-3 font-heading font-semibold text-primary border-b-2 border-primary"
+            >
+              My listings
+            </button>
+            <button
+              type="button"
+              id="bidsTab"
+              aria-pressed="false"
+              aria-controls="bidsPanel"
+              class="py-3 font-heading font-semibold text-text-muted border-b-2 border-transparent"
+            >
+              My bids
+            </button>
+          </div>
+
+          <div id="listingsPanel"></div>
+          <div id="bidsPanel" class="hidden"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="mt-16 border-t border-divider bg-surface">
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-6 text-center text-sm text-text-muted sm:flex-row sm:justify-between sm:text-left"
+      >
+        <p>© 2026 Re:Market. A student project for Noroff.</p>
+        <a
+          href="/semester-project-2/about/"
+          class="underline hover:text-primary"
+        >
+          Terms and privacy
+        </a>
+      </div>
+    </footer>
+
+    <!-- Edit profile modal -->
+    <dialog
+      id="editProfileDialog"
+      aria-labelledby="editProfileTitle"
+      class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-surface p-6 text-text backdrop:bg-black/50 sm:p-8"
+    >
+      <h2
+        id="editProfileTitle"
+        class="text-center font-heading text-2xl font-bold"
+      >
+        Edit profile
+      </h2>
+
+      <form id="editProfileForm" class="mt-6 space-y-5" novalidate>
+        <div>
+          <label for="avatarUrl" class="label">Image URL for avatar</label>
+          <input
+            type="url"
+            id="avatarUrl"
+            placeholder="https://..."
+            class="input"
+          />
+        </div>
+
+        <div>
+          <label for="bannerUrl" class="label">Image URL for banner</label>
+          <input
+            type="url"
+            id="bannerUrl"
+            placeholder="https://..."
+            class="input"
+          />
+        </div>
+
+        <div>
+          <label for="bio" class="label">Bio</label>
+          <textarea
+            id="bio"
+            rows="5"
+            maxlength="160"
+            aria-describedby="bioHint"
+            class="input"
+          ></textarea>
+          <p id="bioHint" class="mt-1.5 text-xs text-text-muted">
+            Max 160 characters.
+          </p>
+        </div>
+
+        <p id="editProfileMessage" role="alert" class="hidden text-sm"></p>
+
+        <div class="flex flex-col-reverse gap-3 sm:flex-row">
+          <button
+            type="button"
+            id="cancelEditBtn"
+            class="rounded-lg border border-border px-4 py-3 font-semibold text-text hover:bg-subtle transition"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="saveProfileBtn"
+            class="flex-1 rounded-lg bg-primary px-4 py-3 font-semibold text-on-primary hover:opacity-90 transition"
+          >
+            Save changes
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+  </body>
+</html>

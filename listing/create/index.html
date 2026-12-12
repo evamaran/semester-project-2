@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/semester-project-2/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Re:Market | Create Listing</title>
+    <script type="module" crossorigin src="/semester-project-2/assets/listingForm-Eb6d51cH.js"></script>
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/header-BSvw8rvz.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/modal-C6OtTt4A.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/listings-BICAh8iN.js">
+    <link rel="modulepreload" crossorigin href="/semester-project-2/assets/messages-C24vQUfI.js">
+    <link rel="stylesheet" crossorigin href="/semester-project-2/assets/header-A9EAeiq1.css">
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-background text-text font-body">
+    <header class="relative bg-surface border-b border-divider"></header>
+
+    <main class="flex-1 mx-auto w-full max-w-2xl px-4 py-6">
+      <a
+        href="../../"
+        class="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline"
+      >
+        ← Back to listings
+      </a>
+
+      <section
+        class="mt-4 rounded-2xl border border-border bg-surface p-6 sm:p-8"
+      >
+        <h1
+          id="formHeading"
+          class="font-heading text-2xl sm:text-3xl font-bold text-text mb-6"
+        >
+          Create listing
+        </h1>
+
+        <form id="listingForm" class="space-y-5" novalidate>
+          <!-- Title -->
+          <div>
+            <label for="title" class="label">Title</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="E.g. Green wool sweater"
+              class="input"
+              required
+            />
+            <p id="titleError" class="mt-1.5 hidden text-xs text-error"></p>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="description" class="label">Description</label>
+            <textarea
+              id="description"
+              rows="5"
+              placeholder="Size, color, any flaws..."
+              class="input"
+            ></textarea>
+          </div>
+
+          <!-- Category + condition: side by side from sm and up -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="category" class="label">Category</label>
+              <select id="category" class="input" required>
+                <option value="">Choose category</option>
+                <option value="clothes">Clothes</option>
+                <option value="shoes">Shoes</option>
+                <option value="furniture">Furniture</option>
+                <option value="electronics">Electronics</option>
+                <option value="books">Books</option>
+                <option value="other">Other</option>
+              </select>
+              <p
+                id="categoryError"
+                class="mt-1.5 hidden text-xs text-error"
+              ></p>
+            </div>
+
+            <div>
+              <label for="condition" class="label">Condition</label>
+              <select id="condition" class="input" required>
+                <option value="">Choose condition</option>
+                <option value="New with tags">New with tags</option>
+                <option value="Like new">Like new</option>
+                <option value="Lightly used">Lightly used</option>
+                <option value="Well loved">Well loved</option>
+              </select>
+              <p
+                id="conditionError"
+                class="mt-1.5 hidden text-xs text-error"
+              ></p>
+            </div>
+          </div>
+
+          <!-- End date -->
+          <div>
+            <label for="endsAt" class="label">Auction ends</label>
+            <input type="datetime-local" id="endsAt" class="input" required />
+            <p id="endsAtError" class="mt-1.5 hidden text-xs text-error"></p>
+          </div>
+
+          <!-- Images -->
+          <fieldset>
+            <legend class="label">Images</legend>
+            <p class="mb-3 text-xs text-text-muted">
+              Paste a link to an image online. The first image is the main
+              image.
+            </p>
+
+            <img
+              id="mainPreview"
+              src=""
+              alt=""
+              class="mb-3 hidden aspect-[4/3] w-full rounded-lg bg-subtle object-contain"
+            />
+            <input
+              type="url"
+              id="mainImageUrl"
+              placeholder="https://..."
+              aria-label="Main image URL"
+              class="image-url input"
+            />
+
+            <!-- Extra image rows are added here with JS -->
+            <div id="imageRows" class="mt-3 space-y-3"></div>
+
+            <button
+              type="button"
+              id="addImageBtn"
+              class="mt-3 min-h-11 font-semibold text-primary hover:underline"
+            >
+              + Add another image
+            </button>
+            <p id="imageError" class="mt-1.5 hidden text-xs text-error"></p>
+          </fieldset>
+
+          <!-- Message from the API -->
+          <p id="formMessage" role="alert" class="hidden text-sm"></p>
+
+          <!-- Buttons -->
+          <div class="flex flex-col-reverse gap-3 sm:flex-row">
+            <a
+              href="../../"
+              class="rounded-lg border border-border px-4 py-3 text-center font-semibold text-text hover:bg-subtle transition"
+            >
+              Cancel
+            </a>
+            <button
+              type="submit"
+              id="submitBtn"
+              class="flex-1 rounded-lg bg-primary px-4 py-3 font-semibold text-on-primary hover:opacity-90 transition"
+            >
+              Create listing
+            </button>
+          </div>
+
+          <!-- Delete: only shown in edit mode when there are no bids -->
+          <button
+            type="button"
+            id="deleteBtn"
+            class="hidden w-full rounded-lg border border-error px-4 py-3 font-semibold text-error hover:bg-error hover:text-on-primary transition"
+          >
+            Delete listing
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="mt-16 border-t border-divider bg-surface">
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-6 text-center text-sm text-text-muted sm:flex-row sm:justify-between sm:text-left"
+      >
+        <p>© 2026 Re:Market. A student project for Noroff.</p>
+        <a
+          href="/semester-project-2/about/"
+          class="underline hover:text-primary"
+        >
+          Terms and privacy
+        </a>
+      </div>
+    </footer>
+
+  </body>
+</html>

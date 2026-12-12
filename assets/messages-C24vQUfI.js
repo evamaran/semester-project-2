@@ -1,0 +1,1 @@
+function e(e,t,n=`error`){e.textContent=t,e.classList.remove(`hidden`),e.classList.toggle(`text-error`,n===`error`),e.classList.toggle(`text-success`,n===`success`)}export{e as t};
